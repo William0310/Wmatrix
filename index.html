@@ -21,10 +21,9 @@
       <header class="hero">
         <div class="hero-copy">
           <p class="eyebrow">Wmatrix</p>
-          <h1>A quieter, more graceful online toolbox.</h1>
+          <h1>Productivity within your reach.</h1>
           <p class="hero-text">
-            Bring your most-used utilities into one calm surface. Instead of a dense dashboard,
-            the homepage stays open, structured, and easy to scan as the collection grows.
+          An Ads free, permanent, beautiful tool box developed by William that will help you with everything.
           </p>
           <div class="hero-actions">
             <a class="primary-link" href="#toolbox">Enter Toolbox</a>
@@ -50,14 +49,14 @@
       <main id="toolbox" class="toolbox">
         <section class="toolbox-head">
           <p class="section-kicker">Toolbox</p>
-          <h2>Card Masonry</h2>
+          <h2>Top Tools</h2>
           <p class="section-text">
             Cards can carry different amounts of information without forcing the homepage into a
             rigid grid every time you add a new tool.
           </p>
         </section>
 
-        <section class="masonry" aria-label="Tool cards">
+        <section class="masonry" id="tool-grid" aria-label="Tool cards">
           <a class="tool-card tool-card-featured tool-card-link" href="./clock.html">
             <div class="tool-card-top">
               <span class="tool-badge">Featured</span>
@@ -67,10 +66,9 @@
             <p>An immersive world clock for focus display, timezone presets, and fullscreen use.</p>
             <div class="tool-points">
               <span>Focus display</span>
-              <span>Timezone presets</span>
+              <span>Device Timezone Sync</span>
               <span>Fullscreen ready</span>
             </div>
-            <span class="tool-link">Open tool</span>
           </a>
 
           <article class="tool-card">
@@ -82,19 +80,14 @@
             <p>Format, fold, and copy in seconds.</p>
           </article>
 
-          <article class="tool-card tool-card-tall">
+          <article class="tool-card tool-card-accent">
             <div class="tool-card-top">
-              <span class="tool-badge">Measure</span>
+              <span class="tool-badge">Visual</span>
               <span class="tool-index">03</span>
             </div>
-            <h3>WConverter</h3>
-            <p>Length, temperature, volume, and speed in one quick workspace.</p>
-            <div class="tool-stack">
-              <span>Length</span>
-              <span>Temp</span>
-              <span>Speed</span>
-              <span>Volume</span>
-            </div>
+            <h3>WPhotographs</h3>
+            <p>An online gallery for selected photo work and ongoing visual experiments.</p>
+            <a class="tool-link" href="https://wphotographs.com/">Enter gallery</a>
           </article>
 
           <article class="tool-card">
@@ -106,14 +99,19 @@
             <p>A lighter way to test and refine expressions.</p>
           </article>
 
-          <article class="tool-card tool-card-accent">
+          <article class="tool-card tool-card-tall">
             <div class="tool-card-top">
-              <span class="tool-badge">Visual</span>
+              <span class="tool-badge">Measure</span>
               <span class="tool-index">05</span>
             </div>
-            <h3>WPhotographs</h3>
-            <p>An online gallery for selected photo work and ongoing visual experiments.</p>
-            <a class="tool-link" href="https://wphotographs.com/">Enter gallery</a>
+            <h3>WConverter</h3>
+            <p>Length, temperature, volume, and speed in one quick workspace.</p>
+            <div class="tool-stack">
+              <span>Length</span>
+              <span>Temp</span>
+              <span>Speed</span>
+              <span>Volume</span>
+            </div>
           </article>
 
           <article class="tool-card">
@@ -143,8 +141,48 @@
             <p>Additional pieces can grow here over time.</p>
           </article>
         </section>
+
+        <p class="search-empty" id="search-empty" hidden>No tools match that search yet.</p>
       </main>
     </div>
+
+    <nav class="floating-nav" aria-label="Quick navigation and search">
+      <button class="floating-nav-button" id="nav-home" type="button" aria-label="Scroll to top">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M12 5.5 5.5 11h2.6v7.5h7.8V11h2.6z"></path>
+        </svg>
+      </button>
+      <button
+        class="floating-nav-button"
+        id="nav-toolbox"
+        type="button"
+        aria-label="Jump to toolbox"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M4.5 6.5h15"></path>
+          <path d="M4.5 12h15"></path>
+          <path d="M4.5 17.5h15"></path>
+        </svg>
+      </button>
+      <form class="floating-search" id="tool-search" role="search">
+        <label class="floating-search-field" for="search-input">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle cx="11" cy="11" r="5.5"></circle>
+            <path d="m15.2 15.2 4.3 4.3"></path>
+          </svg>
+          <input
+            id="search-input"
+            name="search"
+            type="search"
+            placeholder="Search tools"
+            autocomplete="off"
+          />
+        </label>
+        <button class="floating-search-clear" id="search-clear" type="button" aria-label="Clear search">
+          Clear
+        </button>
+      </form>
+    </nav>
 
     <script src="./script.js"></script>
   </body>

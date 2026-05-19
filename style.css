@@ -30,6 +30,7 @@ body {
     radial-gradient(circle at top left, rgba(255, 255, 255, 0.76), transparent 28%),
     radial-gradient(circle at bottom right, rgba(216, 235, 230, 0.5), transparent 30%),
     linear-gradient(180deg, var(--bg), var(--bg-deep));
+  padding-bottom: 116px;
 }
 
 .page-shell {
@@ -214,6 +215,10 @@ body {
   box-shadow: 0 28px 80px rgba(34, 29, 22, 0.12);
 }
 
+.tool-card.is-hidden {
+  display: none;
+}
+
 .tool-card-top {
   display: flex;
   align-items: center;
@@ -315,6 +320,116 @@ body {
   font-size: 1.72rem;
 }
 
+.search-empty {
+  margin: 18px 0 0;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255, 253, 249, 0.84);
+  color: var(--muted);
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.floating-nav {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(760px, calc(100vw - 24px));
+  padding: 10px;
+  border: 1px solid rgba(60, 50, 40, 0.12);
+  border-radius: 24px;
+  background: rgba(255, 251, 245, 0.84);
+  box-shadow: 0 24px 60px rgba(34, 29, 22, 0.12);
+  backdrop-filter: blur(18px);
+  transform: translateX(-50%);
+}
+
+.floating-nav-button,
+.floating-search-clear {
+  border: 0;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.floating-nav-button {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: rgba(39, 79, 75, 0.08);
+  color: var(--accent);
+}
+
+.floating-nav-button:hover,
+.floating-search-clear:hover {
+  transform: translateY(-1px);
+}
+
+.floating-nav-button svg,
+.floating-search-field svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.floating-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.floating-search-field {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--muted);
+}
+
+.floating-search-field input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+}
+
+.floating-search-field input::placeholder {
+  color: var(--muted);
+}
+
+.floating-search-clear {
+  flex: 0 0 auto;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 16px;
+  background: var(--accent);
+  color: #f6f3eb;
+  font: inherit;
+}
+
 @media (max-width: 1080px) {
   .hero {
     grid-template-columns: 1fr;
@@ -326,6 +441,10 @@ body {
 }
 
 @media (max-width: 720px) {
+  body {
+    padding-bottom: 152px;
+  }
+
   .page-shell {
     width: min(100vw - 20px, 100%);
     padding: 18px 0 42px;
@@ -362,5 +481,34 @@ body {
   .tool-card {
     padding: 18px;
     margin-bottom: 14px;
+  }
+
+  .floating-nav {
+    bottom: 12px;
+    width: min(calc(100vw - 16px), 100%);
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .floating-search-field {
+    padding: 0 12px;
+  }
+
+  .floating-search-clear {
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 560px) {
+  .floating-nav {
+    display: grid;
+    grid-template-columns: 48px 48px minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .floating-search {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 }
