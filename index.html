@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wmatrix</title>
+    <meta
+      name="description"
+      content="A minimal toolbox collection with an elegant card-based masonry layout."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Sora:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Wmatrix</p>
+          <h1>A quieter, more graceful online toolbox.</h1>
+          <p class="hero-text">
+            Bring your most-used utilities into one calm surface. Instead of a dense dashboard,
+            the homepage stays open, structured, and easy to scan as the collection grows.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#toolbox">Enter Toolbox</a>
+            <span class="hero-meta">Toolkit Preview · <span id="year"></span></span>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Toolbox overview">
+          <div class="panel-stat">
+            <span class="panel-stat-label">Modules</span>
+            <strong>8</strong>
+          </div>
+          <div class="panel-stat">
+            <span class="panel-stat-label">Categories</span>
+            <strong>5</strong>
+          </div>
+          <p class="panel-note">
+            A shared entry point for time, text, visual, developer, and workflow utilities.
+          </p>
+        </aside>
+      </header>
+
+      <main id="toolbox" class="toolbox">
+        <section class="toolbox-head">
+          <p class="section-kicker">Toolbox</p>
+          <h2>Card Masonry</h2>
+          <p class="section-text">
+            Cards can carry different amounts of information without forcing the homepage into a
+            rigid grid every time you add a new tool.
+          </p>
+        </section>
+
+        <section class="masonry" aria-label="Tool cards">
+          <a class="tool-card tool-card-featured tool-card-link" href="./clock.html">
+            <div class="tool-card-top">
+              <span class="tool-badge">Featured</span>
+              <span class="tool-index">01</span>
+            </div>
+            <h3>WClock</h3>
+            <p>An immersive world clock for focus display, timezone presets, and fullscreen use.</p>
+            <div class="tool-points">
+              <span>Focus display</span>
+              <span>Timezone presets</span>
+              <span>Fullscreen ready</span>
+            </div>
+            <span class="tool-link">Open tool</span>
+          </a>
+
+          <article class="tool-card">
+            <div class="tool-card-top">
+              <span class="tool-badge">Text</span>
+              <span class="tool-index">02</span>
+            </div>
+            <h3>JSON Viewer</h3>
+            <p>Format, fold, and copy in seconds.</p>
+          </article>
+
+          <article class="tool-card tool-card-tall">
+            <div class="tool-card-top">
+              <span class="tool-badge">Measure</span>
+              <span class="tool-index">03</span>
+            </div>
+            <h3>WConverter</h3>
+            <p>Length, temperature, volume, and speed in one quick workspace.</p>
+            <div class="tool-stack">
+              <span>Length</span>
+              <span>Temp</span>
+              <span>Speed</span>
+              <span>Volume</span>
+            </div>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-card-top">
+              <span class="tool-badge">Developer</span>
+              <span class="tool-index">04</span>
+            </div>
+            <h3>Regex Playground</h3>
+            <p>A lighter way to test and refine expressions.</p>
+          </article>
+
+          <article class="tool-card tool-card-accent">
+            <div class="tool-card-top">
+              <span class="tool-badge">Visual</span>
+              <span class="tool-index">05</span>
+            </div>
+            <h3>WPhotographs</h3>
+            <p>An online gallery for selected photo work and ongoing visual experiments.</p>
+            <a class="tool-link" href="https://wphotographs.com/">Enter gallery</a>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-card-top">
+              <span class="tool-badge">Image</span>
+              <span class="tool-index">06</span>
+            </div>
+            <h3>QR Studio</h3>
+            <p>Generate, tune, and export.</p>
+          </article>
+
+          <article class="tool-card tool-card-wide">
+            <div class="tool-card-top">
+              <span class="tool-badge">Workflow</span>
+              <span class="tool-index">07</span>
+            </div>
+            <h3>Pomodoro</h3>
+            <p>A restrained timer that keeps only focus, pause, and rhythm.</p>
+          </article>
+
+          <article class="tool-card tool-card-muted">
+            <div class="tool-card-top">
+              <span class="tool-badge">Soon</span>
+              <span class="tool-index">08</span>
+            </div>
+            <h3>More Tools</h3>
+            <p>Additional pieces can grow here over time.</p>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
