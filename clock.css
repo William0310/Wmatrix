@@ -3,7 +3,7 @@
   --bg-top: #f5efe6;
   --bg-bottom: #dbe7f2;
   --bg-glow: rgba(255, 255, 255, 0.92);
-  --card-bg: rgba(255, 255, 255, 0.72);
+  --card-bg: rgba(255, 255, 255, 0);
   --card-border: rgba(62, 81, 102, 0.12);
   --text-main: #1f2a36;
   --text-muted: #5e6b77;
@@ -75,21 +75,31 @@ body {
   overflow: hidden;
 }
 
+.rain-layer--back {
+  z-index: 0;
+}
+
+.rain-layer--front {
+  z-index: 2;
+}
+
 .raindrop {
   position: absolute;
   top: 0;
   left: 0;
-  width: 22px;
+  z-index: var(--drop-layer, 1);
+  width: var(--drop-width, 22px);
   height: var(--drop-height, 56px);
-  opacity: 0.6;
-  will-change: transform, opacity;
+  opacity: var(--drop-opacity, 0.6);
+  filter: var(--drop-filter, none);
+  will-change: transform, opacity, filter;
 }
 
 .raindrop-streak {
   position: absolute;
   top: 0;
-  left: 9px;
-  width: 3px;
+  left: var(--drop-left, 9px);
+  width: var(--drop-streak-width, 3px);
   height: 100%;
   border-radius: 999px;
   background: linear-gradient(
@@ -101,8 +111,34 @@ body {
   transform: rotate(var(--drop-angle, 12deg));
 }
 
+.raindrop--foreground {
+  --drop-layer: 2;
+  --drop-width: 30px;
+  --drop-left: 12px;
+  --drop-streak-width: 5px;
+  --drop-opacity: 0.7;
+  --drop-filter: blur(1.5px);
+}
+
+.raindrop--middle {
+  --drop-layer: 1;
+  --drop-width: 22px;
+  --drop-left: 9px;
+  --drop-streak-width: 3px;
+  --drop-opacity: 0.6;
+}
+
+.raindrop--background {
+  --drop-layer: 0;
+  --drop-width: 12px;
+  --drop-left: 5px;
+  --drop-streak-width: 1px;
+  --drop-opacity: 0.15;
+}
+
 .splash {
   position: absolute;
+  z-index: 1;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -128,7 +164,7 @@ body {
   border-radius: 24px;
   text-align: center;
   background: var(--card-bg);
-  backdrop-filter: blur(14px);
+  backdrop-filter: blur(5px);
   box-shadow: var(--shadow);
   transition:
     background 240ms ease,
@@ -165,7 +201,7 @@ body {
   position: fixed;
   left: 50%;
   bottom: 28px;
-  z-index: 2;
+  z-index: 3;
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -403,7 +439,7 @@ body {
   max-width: 240px;
   padding: 12px 14px;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 16px;
+  border-radius:24px;
   background: color-mix(in srgb, var(--toggle-bg) 88%, transparent);
   color: var(--toggle-text);
   box-shadow: 0 14px 32px rgba(8, 15, 28, 0.18);

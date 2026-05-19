@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="./clock.css" />
   </head>
   <body>
-    <div class="rain-layer" id="rain" aria-hidden="true"></div>
+    <div class="rain-layer rain-layer--back" id="rain" aria-hidden="true"></div>
     <main class="clock-shell">
       <section class="clock-card" aria-label="当前时间">
         <p class="clock-label">Current Time</p>
@@ -16,6 +16,7 @@
         <p class="clock-date" id="date">Loading Information...</p>
       </section>
     </main>
+    <div class="rain-layer rain-layer--front" id="rain-foreground" aria-hidden="true"></div>
     <div class="control-dock">
       <button
         class="menu-toggle"

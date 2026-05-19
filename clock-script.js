@@ -1,6 +1,7 @@
 const timeElement = document.getElementById("time");
 const dateElement = document.getElementById("date");
 const rainElement = document.getElementById("rain");
+const rainForegroundElement = document.getElementById("rain-foreground");
 const cardElement = document.querySelector(".clock-card");
 const themeToggleButton = document.getElementById("theme-toggle");
 const themeToggleText = document.getElementById("theme-toggle-text");
@@ -65,43 +66,78 @@ setInterval(updateClock, 1000);
 
 const drops = [];
 const splashes = [];
+const RAIN_LAYER_CONFIGS = [
+  {
+    name: "background",
+    countRatio: 1.7,
+    minCount: 20,
+    heightRange: [16, 42],
+    angleRange: [0, 0],
+    speedYRange: [38, 76],
+    collidesWithCard: false,
+  },
+  {
+    name: "middle",
+    countRatio: 1,
+    minCount: 0,
+    heightRange: [56, 128],
+    angleRange: [0, 0],
+    speedYRange: [190, 290],
+    collidesWithCard: true,
+  },
+  {
+    name: "foreground",
+    countRatio: 0.32,
+    minCount: 4,
+    heightRange: [92, 176],
+    angleRange: [0, 0],
+    speedYRange: [560, 820],
+    collidesWithCard: false,
+  },
+];
 
 function randomBetween(min, max) {
   return Math.random() * (max - min) + min;
 }
 
-function createDrop() {
+function getLayerDropCount(baseCount, layerConfig) {
+  return Math.max(layerConfig.minCount, Math.round(baseCount * layerConfig.countRatio));
+}
+
+function createDrop(layerConfig) {
   const element = document.createElement("span");
   const streak = document.createElement("span");
-  const height = randomBetween(56, 128);
-  const angle = randomBetween(-18, -12);
-  const speedY = randomBetween(190, 290);
 
-  element.className = "raindrop";
+  element.className = `raindrop raindrop--${layerConfig.name}`;
   streak.className = "raindrop-streak";
-  element.style.setProperty("--drop-height", `${height}px`);
-  element.style.setProperty("--drop-angle", `${angle}deg`);
   element.appendChild(streak);
-  rainElement.appendChild(element);
+  const layerElement = layerConfig.name === "foreground" ? rainForegroundElement : rainElement;
+  layerElement.appendChild(element);
 
   return {
     element,
-    height,
-    angle,
-    speedY,
-    speedX: Math.tan((angle * Math.PI) / 180) * speedY,
+    layer: layerConfig.name,
+    layerConfig,
+    height: 0,
+    angle: 0,
+    speedY: 0,
+    speedX: 0,
     x: 0,
     y: 0,
   };
 }
 
 function resetDrop(drop, spawnBelowTop = false) {
-  drop.height = randomBetween(56, 128);
-  drop.angle = randomBetween(0, 0);
-  drop.speedY = randomBetween(190, 290);
+  const { angleRange, heightRange, speedYRange } = drop.layerConfig;
+
+  drop.height = randomBetween(...heightRange);
+  drop.angle = randomBetween(...angleRange);
+  drop.speedY = randomBetween(...speedYRange);
   drop.speedX = Math.tan((drop.angle * Math.PI) / 180) * drop.speedY;
-  drop.x = randomBetween(0, window.innerWidth * 1.2);
-  drop.y = spawnBelowTop ? randomBetween(-120, window.innerHeight) : randomBetween(-220, -40);
+  drop.x = randomBetween(-80, window.innerWidth + 120);
+  drop.y = spawnBelowTop
+    ? randomBetween(-window.innerHeight * 0.25, window.innerHeight)
+    : randomBetween(-drop.height * 2.2, -40);
   drop.element.style.setProperty("--drop-height", `${drop.height}px`);
   drop.element.style.setProperty("--drop-angle", `${drop.angle}deg`);
 }
@@ -115,7 +151,7 @@ function createSplash(x, y) {
     const speed = randomBetween(30, 72);
 
     element.className = "splash";
-    rainElement.appendChild(element);
+    rainForegroundElement.appendChild(element);
 
     splashes.push({
       element,
@@ -131,16 +167,28 @@ function createSplash(x, y) {
 }
 
 function syncDropCount(targetCount) {
-  while (drops.length < targetCount) {
-    const drop = createDrop();
-    resetDrop(drop, true);
-    renderDrop(drop);
-    drops.push(drop);
-  }
+  for (const layerConfig of RAIN_LAYER_CONFIGS) {
+    const layerDrops = drops.filter((drop) => drop.layer === layerConfig.name);
+    const layerTargetCount = getLayerDropCount(targetCount, layerConfig);
 
-  while (drops.length > targetCount) {
-    const drop = drops.pop();
-    drop.element.remove();
+    while (layerDrops.length < layerTargetCount) {
+      const drop = createDrop(layerConfig);
+      resetDrop(drop, true);
+      renderDrop(drop);
+      drops.push(drop);
+      layerDrops.push(drop);
+    }
+
+    while (layerDrops.length > layerTargetCount) {
+      const drop = layerDrops.pop();
+      const dropIndex = drops.indexOf(drop);
+
+      if (dropIndex >= 0) {
+        drops.splice(dropIndex, 1);
+      }
+
+      drop.element.remove();
+    }
   }
 }
 
@@ -224,6 +272,7 @@ function animateRain() {
       const tipY = drop.y + drop.height;
 
       const hitCardTop =
+        drop.layerConfig.collidesWithCard &&
         tipX >= cardRect.left &&
         tipX <= cardRect.right &&
         tipY >= cardRect.top &&
@@ -232,7 +281,11 @@ function animateRain() {
       if (hitCardTop) {
         createSplash(tipX, cardRect.top - 4);
         resetDrop(drop, false);
-      } else if (drop.y > window.innerHeight + 40 || tipX < -100) {
+      } else if (
+        drop.y > window.innerHeight + 40 ||
+        tipX < -140 ||
+        tipX > window.innerWidth + 140
+      ) {
         resetDrop(drop, false);
       }
 
